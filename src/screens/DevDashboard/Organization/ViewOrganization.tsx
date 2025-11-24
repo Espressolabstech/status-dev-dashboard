@@ -473,7 +473,7 @@ const ViewOrganization = () => {
                                                             {update.sTranscription ===
                                                                 null &&
                                                                 update.eUpdateType ===
-                                                                    'voice' && (
+                                                                    'text' && (
                                                                     <Badge
                                                                         variant="destructive"
                                                                         className="gap-1"
@@ -485,11 +485,8 @@ const ViewOrganization = () => {
                                                                 )}
                                                         </div>
                                                         <p className="text-sm text-muted-foreground">
-                                                            {update.eUpdateType ===
-                                                            'voice'
-                                                                ? update.sTranscription ||
-                                                                  '[Transcription not available]'
-                                                                : update.sUpdateText}
+                                                            {update.sTranscription ||
+                                                                '[Transcription not available]'}
                                                         </p>
                                                     </div>
 
