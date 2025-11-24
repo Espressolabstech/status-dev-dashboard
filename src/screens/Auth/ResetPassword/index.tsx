@@ -1,4 +1,4 @@
-import { AuthHeader, Button, TextField } from '../../../components';
+import { AuthHeader, Button } from '../../../components';
 import Strings from '../../../resources/localization';
 
 const ResetPassword = () => {
@@ -11,7 +11,7 @@ const ResetPassword = () => {
                         {Strings.reset_password}
                     </h2>
                     <div className="space-y-4 mb-6">
-                        <TextField
+                        {/* <TextField
                             label={Strings.new_password}
                             placeHolder={Strings.new_password_placeholder}
                             type="password"
@@ -20,7 +20,7 @@ const ResetPassword = () => {
                             label={Strings.confirm_password}
                             placeHolder={Strings.confirm_password_placeholder}
                             type="password"
-                        />
+                        /> */}
                     </div>
                     <Button
                         title={Strings.reset_password}

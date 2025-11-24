@@ -1,4 +1,4 @@
-import { AuthHeader, Button, MyLink, TextField } from '../../../components';
+import { AuthHeader, Button, MyLink } from '../../../components';
 import { path } from '../../../navigation/commanPaths';
 import Strings from '../../../resources/localization';
 
@@ -12,13 +12,13 @@ const ForgotPassword = () => {
                         {Strings.forgot_password}
                     </h2>
                     <div className="space-y-4 mb-6">
-                        <TextField
+                        {/* <TextField
                             label={Strings.email_mobile_number}
                             placeHolder={
                                 Strings.email_mobile_number_placeholder
                             }
                             type="text"
-                        />
+                        /> */}
                     </div>
                     <Button
                         title={Strings.send_link}
