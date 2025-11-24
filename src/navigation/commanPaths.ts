@@ -4,4 +4,6 @@ export const path = {
     forgotPassword: '/forgot-password',
     resetPassword: '/reset-password',
     verifyOtp: '/verify-otp',
+    organization: '/organization',
+    viewOrganization: '/organization/view/:sId',
 };

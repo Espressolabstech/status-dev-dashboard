@@ -9,6 +9,8 @@ import ForgotPassword from '../screens/Auth/ForgotPassword';
 import ResetPassword from '../screens/Auth/ResetPassword';
 import Dashboard from '../screens/DevDashboard/Dashboard';
 import AdminLayout from '../layouts/AdminLayout';
+import Organization from '../screens/DevDashboard/Organization';
+import ViewOrganization from '../screens/DevDashboard/Organization/ViewOrganization';
 
 export const router = createBrowserRouter([
     {
@@ -28,6 +30,22 @@ export const router = createBrowserRouter([
         element: (
             <ProtectedComponentWrapper
                 children={<AdminLayout children={<Dashboard />} />}
+            />
+        ),
+    },
+    {
+        path: path.organization,
+        element: (
+            <ProtectedComponentWrapper
+                children={<AdminLayout children={<Organization />} />}
+            />
+        ),
+    },
+    {
+        path: path.viewOrganization,
+        element: (
+            <ProtectedComponentWrapper
+                children={<AdminLayout children={<ViewOrganization />} />}
             />
         ),
     },

@@ -21,10 +21,11 @@ import {
     UserCog,
     MessageSquare,
 } from 'lucide-react';
+import { path } from '../../navigation/commanPaths';
 
 const menuItems = [
-    { title: 'Dashboard', url: '/', icon: LayoutDashboard },
-    { title: 'Organizations', url: '/organizations', icon: Building2 },
+    { title: 'Dashboard', url: path.dashboard, icon: LayoutDashboard },
+    { title: 'Organizations', url: path.organization, icon: Building2 },
     { title: 'Users', url: '/users', icon: Users },
     { title: 'Updates Feed', url: '/updates', icon: FileText },
     { title: 'Feedback', url: '/feedback', icon: MessageSquare },
