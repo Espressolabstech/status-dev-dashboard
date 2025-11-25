@@ -10,5 +10,6 @@ export default defineConfig({
         host: true,
         open: '/',
         strictPort: true,
+        allowedHosts: ['dev.statusdaily.team', 'statusdaily.team'],
     },
 });
