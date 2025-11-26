@@ -50,6 +50,7 @@ declare global {
         sCountry: string;
         sPinCode: string;
         sGstNumber: string;
+        bIsAllUpdated: boolean;
     }
 
     type OrganizationViewResponse = {

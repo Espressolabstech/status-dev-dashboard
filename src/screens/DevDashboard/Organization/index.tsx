@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Label } from '../../../components/ui/label';
 import { Card, CardContent } from '../../../components/ui/card';
+import { Switch } from '../../../components/ui/switch';
 import {
     useInfiniteQuery,
     useMutation,
@@ -55,6 +56,7 @@ const Organization = () => {
         sCountry: '',
         sPinCode: '',
         sGstNumber: '',
+        bIsAllUpdated: false,
     });
 
     const LIMIT = 10;
@@ -130,7 +132,7 @@ const Organization = () => {
 
     const handleInputChange = (
         field: keyof OrganizationFormData,
-        value: string
+        value: string | boolean
     ) => {
         setFormData((prev) => ({
             ...prev,
@@ -175,6 +177,7 @@ const Organization = () => {
             sCountry: '',
             sPinCode: '',
             sGstNumber: '',
+            bIsAllUpdated: false,
         });
         setCsvFile(null);
         if (fileInputRef.current) {
@@ -197,7 +200,7 @@ const Organization = () => {
         ];
 
         for (const field of requiredFields) {
-            if (!formData[field].trim()) {
+            if (!formData[field]) {
                 notify(
                     'error',
                     `Please fill in ${field
@@ -219,7 +222,16 @@ const Organization = () => {
         console.log(submitData);
 
         for (const key in formData) {
-            submitData.append(key, formData[key as keyof OrganizationFormData]);
+            const value = formData[key as keyof OrganizationFormData];
+
+            if (key === 'sGstNumber' && !value) {
+                continue;
+            }
+
+            submitData.append(
+                key,
+                typeof value === 'boolean' ? String(value) : value
+            );
         }
 
         if (csvFile) {
@@ -476,6 +488,33 @@ const Organization = () => {
                                             }
                                         />
                                     </div> */}
+
+                                    {/* Toggle for bIsAllUpdated */}
+                                    <div className="flex items-center justify-between p-4 border rounded-lg bg-muted/50">
+                                        <div className="space-y-0.5">
+                                            <Label
+                                                htmlFor="isAllUpdated"
+                                                className="text-base font-medium"
+                                            >
+                                                Mark as Fully Updated
+                                            </Label>
+                                            <p className="text-sm text-muted-foreground">
+                                                Enable this if all organization
+                                                information is complete and
+                                                verified
+                                            </p>
+                                        </div>
+                                        <Switch
+                                            id="isAllUpdated"
+                                            checked={formData.bIsAllUpdated}
+                                            onCheckedChange={(checked) =>
+                                                handleInputChange(
+                                                    'bIsAllUpdated',
+                                                    checked
+                                                )
+                                            }
+                                        />
+                                    </div>
                                 </div>
                             </div>
 
